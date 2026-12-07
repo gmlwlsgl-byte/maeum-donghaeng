@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 load_dotenv()
-st.set_page_config(page_title='마음동행', page_icon='💗', layout='wide', initial_sidebar_state='expanded')
+st.set_page_config(page_title='마음동행 AI 챗봇', page_icon='💗', layout='wide', initial_sidebar_state='expanded')
 
 # 마음동행 파스텔 브라운·베이지 톤과 카드형 구성
 st.markdown('''
@@ -178,7 +178,7 @@ if 'emotion_entries' not in st.session_state: st.session_state.emotion_entries=[
 if 'page' not in st.session_state: st.session_state.page='홈'
 
 with st.sidebar:
-    st.markdown('## 💗 마음동행')
+    st.markdown('## 💗 마음동행 AI 챗봇')
     st.caption('고령 초산모의 맞춤형 정서 · 정보 지원')
     menu=['홈','AI 상담','분만 단계 안내','위험 증상 및 응급 안내','보호자 행동 가이드','감정 기록','스마트폰 접속 QR']
     selected=st.radio('서비스 메뉴',menu,index=menu.index(st.session_state.page) if st.session_state.page in menu else 0)
@@ -196,7 +196,7 @@ st.markdown('''<div class="hero"><div class="eyebrow">고령 초산모 맞춤형
 page=st.session_state.page
 
 if page=='홈':
-    st.markdown('### 안녕하세요, 마음동행이에요 🌷')
+    st.markdown('### 안녕하세요, 마음동행 AI 챗봇이에요 🌷')
     st.write('분만 준비부터 마음 돌봄까지, 필요한 내용을 선택해 시작해 보세요.')
     hero_img=Path(__file__).with_name('family_illustration.png')
     if not hero_img.exists(): hero_img=Path(__file__).with_name('family_illustration.webp')
@@ -211,7 +211,7 @@ if page=='홈':
     st.markdown('<div class="notice">의학적 응급 증상이 있다면 AI 답변을 기다리지 말고 즉시 분만실 또는 담당 의료진에게 연락하세요.</div>',unsafe_allow_html=True)
 
 elif page=='AI 상담':
-    st.subheader('마음동행과 대화하기')
+    st.subheader('마음동행 AI 챗봇과 대화하기')
     st.markdown('<div class="notice">출혈, 양수 누출, 태동 감소 등 위험 증상이 있다면 챗봇 답변을 기다리지 말고 즉시 의료진에게 연락하세요.</div>',unsafe_allow_html=True)
     for msg in st.session_state.messages:
         with st.chat_message(msg['role'],avatar='💗' if msg['role']=='assistant' else '🙂'): st.markdown(msg['content'])
