@@ -1,28 +1,23 @@
-# 마음동행 AI 챗
+# 마음동행
 
-고령 초산모와 보호자를 위한 대화형 AI 상담 중심 Streamlit 시연 앱입니다.
+고령 초산모와 보호자를 위한 분만 정보 및 정서 지원 시연용 Streamlit 앱입니다.
 
-## 실행 방법
-1. Python 3.10 이상을 설치합니다.
-2. 이 폴더에서 터미널을 열고 `pip install -r requirements.txt`를 실행합니다.
-3. AI 상담을 사용하려면 `.env` 파일을 만들고 아래 내용을 입력합니다.
+## Streamlit Community Cloud 배포
+1. 이 폴더의 파일을 GitHub 저장소 루트에 업로드합니다.
+2. https://share.streamlit.io 에서 GitHub 계정으로 로그인합니다.
+3. Create app을 누르고 저장소와 `app.py`를 선택합니다.
+4. Advanced settings > Secrets에 다음을 입력하고 저장합니다.
 
-```env
-OPENAI_API_KEY=본인의_API_키
-OPENAI_MODEL=gpt-4.1-mini
+```toml
+OPENAI_API_KEY = "본인의_OpenAI_API_키"
+OPENAI_MODEL = "gpt-4.1-mini"
 ```
 
-4. `streamlit run app.py`를 실행합니다.
+5. Deploy를 누릅니다.
 
-API 키가 없으면 AI 답변 기능은 작동하지 않습니다. OpenAI API 사용료가 별도로 발생할 수 있습니다. API 키를 GitHub에 직접 올리지 마세요.
+API 키는 코드, README, GitHub 파일에 직접 입력하지 마세요. Streamlit Secrets에만 저장하세요.
 
-## 유지된 보조 기능
-- 분만 1~4기 단계별 의학 정보와 기존 개념 이미지
-- 기존 분만과정 유튜브 영상 링크
-- 위험 증상 및 응급 안내
-- 보호자 행동 가이드
-- 감정 기록, 호흡 이완, 근육 이완, 태교 음악, 오감 안정
-- 스마트폰 접속 QR
-
-## 의료 안전 안내
-본 앱은 교육·시연용 프로토타입이며 의료진의 진료·판단을 대체하지 않습니다. 실제 분만 중 호흡·힘주기와 처치는 산모·태아 상태 및 담당 의료진의 안내를 우선합니다. 위험 증상이 있으면 챗봇 답변을 기다리지 말고 의료진 또는 119에 연락하세요.
+## 주의
+- 본 앱은 교육 및 시연용 프로토타입이며 의료진의 진료·판단을 대체하지 않습니다.
+- 출혈, 양수 누출, 태동 감소, 심한 두통·시야 이상, 심한 복통 등 위험 증상은 즉시 분만실 또는 담당 의료진에게 연락하도록 안내합니다.
+- AI 상담 기능은 OpenAI API 키와 별도 API 사용료가 필요합니다.
