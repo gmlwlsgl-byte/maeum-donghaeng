@@ -101,7 +101,7 @@ with st.sidebar:
     st.caption('안전 안내')
     st.caption('출혈·양수 누출·태동 감소·심한 두통이나 시야 변화 등 이상 증상이 있으면 챗봇보다 의료진에게 먼저 연락하세요.')
 
-st.markdown('''<div class="hero"><div class="eyebrow">고령 초산모 맞춤형 정서 · 정보 지원</div><h1>💗 마음동행</h1><p>처음이라 낯선 분만의 순간, 필요한 정보와 따뜻한 마음을 함께 나눠요.</p></div>''',unsafe_allow_html=True)
+st.markdown('''<div class="hero"><div class="eyebrow">고령 초산모 맞춤형 정서 · 정보 지원</div><h1>💗 마음동행 AI 챗봇</h1><p>처음이라 낯선 분만의 순간, 필요한 정보와 따뜻한 마음을 함께 나눠요.</p></div>''',unsafe_allow_html=True)
 page=st.session_state.page
 
 if page=='홈':
