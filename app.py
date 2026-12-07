@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 load_dotenv()
-st.set_page_config(page_title='마음동행', page_icon='💗', layout='wide', initial_sidebar_state='expanded')
+st.set_page_config(page_title='마음동행 AI 챗', page_icon='💗', layout='wide', initial_sidebar_state='expanded')
 
 # 마음동행 파스텔 브라운·베이지 톤과 카드형 구성
 st.markdown('''
@@ -14,10 +14,10 @@ st.markdown('''
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
 html, body, [class*="css"] {font-family:'Noto Sans KR',sans-serif;}
 .stApp {background:#fbf7f1; color:#5b4638;}
-.block-container {max-width:1180px; padding-top:1.5rem; padding-bottom:3rem;}
+.block-container {max-width:1120px; padding-top:1.15rem; padding-bottom:3rem;}
 section[data-testid="stSidebar"] {background:#efe4d7; border-right:1px solid #e5d4c4;}
-.hero {background:linear-gradient(120deg,#ead8c5,#f5ece1);border:1px solid #e5d2bf;border-radius:24px;padding:28px 30px;margin:4px 0 22px;}
-.hero h1 {color:#654b39;font-size:32px;font-weight:800;margin:0 0 8px;}
+.hero {background:linear-gradient(120deg,#ead8c5,#f5ece1);border:1px solid #e5d2bf;border-radius:22px;padding:22px 26px;margin:4px 0 16px;}
+.hero h1 {color:#654b39;font-size:30px;font-weight:800;margin:0 0 7px;}
 .hero p {color:#806b59;font-size:15px;margin:0;}
 .eyebrow {color:#a77c5e;font-size:12px;font-weight:700;letter-spacing:1px;}
 .notice {background:#f6eadb;border-left:4px solid #b98a60;border-radius:12px;padding:13px 16px;color:#705541;font-size:14px;margin:12px 0 18px;}
@@ -26,7 +26,11 @@ section[data-testid="stSidebar"] {background:#efe4d7; border-right:1px solid #e5
 .soft-card p {color:#806d5e;margin:0;font-size:14px;line-height:1.7;}
 .stage-no {display:inline-block;background:#eee0d1;color:#9b7253;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700;margin-bottom:8px;}
 .small-muted {color:#8c7b6b;font-size:12px;}
-div[data-testid="stChatMessage"] {background:#fffdf9;border:1px solid #e9ddcf;border-radius:16px;padding:12px;}
+div[data-testid="stChatMessage"] {background:#fffdf9;border:1px solid #e9ddcf;border-radius:16px;padding:14px 16px;max-width:900px;margin-left:auto;margin-right:auto;}
+[data-testid="stChatInput"] {max-width:900px;margin-left:auto;margin-right:auto;}
+.chat-intro {background:#fffdf9;border:1px solid #e9ddcf;border-radius:18px;padding:16px 18px;margin:8px auto 14px;max-width:900px;color:#72543e;}
+.chat-intro p {margin:4px 0 0;color:#806d5e;font-size:14px;line-height:1.65;}
+div[data-testid="stHorizontalBlock"] {gap:0.65rem;}
 .stButton>button {border-radius:14px;border:1px solid #ddc8b4;background:#fffdf97f5;color:#72543e;min-height:42px;}
 .stButton>button:hover {border-color:#b58a68;color:#654b39;background:#fffdf90ed;}
 .stTextInput input,.stTextArea textarea {border-radius:12px!important;}
@@ -84,30 +88,27 @@ def ask_ai(history, question):
 if 'messages' not in st.session_state:
     st.session_state.messages=[{'role':'assistant','content':'안녕하세요. 마음동행이에요. 💗 처음 겪는 분만이라 궁금하고 걱정되는 마음이 들 수 있어요. 분만 과정, 태아 건강에 대한 일반 정보, 진통 대처, 보호자 역할, 지금 느끼는 감정까지 편하게 이야기해 주세요. 먼저 어떤 점이 가장 궁금하세요?'}]
 if 'emotion_entries' not in st.session_state: st.session_state.emotion_entries=[]
-if 'page' not in st.session_state: st.session_state.page='홈'
+if 'page' not in st.session_state: st.session_state.page='AI 상담'
 
 with st.sidebar:
-    st.markdown('## 💗 마음동행')
-    st.caption('고령 초산모의 맞춤형 정서 · 정보 지원')
-    menu=['홈','AI 상담','분만 단계 안내','위험 증상 및 응급 안내','보호자 행동 가이드','감정 기록','스마트폰 접속 QR']
-    selected=st.radio('서비스 메뉴',menu,index=menu.index(st.session_state.page) if st.session_state.page in menu else 0)
+    st.markdown('## 💗 마음동행 AI 챗')
+    st.caption('고령 초산모와 보호자를 위한 AI 상담')
+    st.markdown('**보조 정보**')
+    menu=['AI 상담','분만 단계 안내','보호자 행동 가이드','감정 기록','위험 증상 및 응급 안내','스마트폰 접속 QR']
+    selected=st.radio('이용할 기능',menu,index=menu.index(st.session_state.page) if st.session_state.page in menu else 0)
     st.session_state.page=selected
     st.divider()
-    st.markdown('**이런 질문을 해보세요**')
-    for i,q in enumerate(['분만 1~4기는 어떻게 진행되나요?','아기가 건강할지 걱정돼요.','진통이 올 때 호흡과 이완은 어떻게 하나요?','출산 전 보호자는 무엇을 준비해야 하나요?','임신 중 위험 증상이 나타나면 어떻게 해야 하나요?','불안한 마음을 조금 가라앉히고 싶어요.']):
-        if st.button(q,use_container_width=True,key=f'quick{i}'):
-            st.session_state.pending_question=q; st.session_state.page='AI 상담'; st.rerun()
-    st.divider()
-    st.caption('안전 안내')
+    st.caption('상담이 필요할 때는 언제든 메인 화면에서 질문해 주세요.')
     st.caption('출혈·양수 누출·태동 감소·심한 두통이나 시야 변화 등 이상 증상이 있으면 챗봇보다 의료진에게 먼저 연락하세요.')
 
-st.markdown('''<div class="hero"><div class="eyebrow">고령 초산모 맞춤형 정서 · 정보 지원</div><h1>💗 마음동행</h1><p>처음이라 낯선 분만의 순간, 필요한 정보와 따뜻한 마음을 함께 나눠요.</p></div>''',unsafe_allow_html=True)
+st.markdown('''<div class="hero"><div class="eyebrow">고령 초산모와 보호자를 위한 대화형 상담</div><h1>💗 마음동행 AI 챗</h1><p>처음이라 낯선 분만의 순간, 궁금한 점과 걱정을 편하게 이야기해 보세요.</p></div>''',unsafe_allow_html=True)
 page=st.session_state.page
 
 if page=='홈':
     st.markdown('### 안녕하세요, 마음동행이에요 🌷')
     st.write('분만 준비부터 마음 돌봄까지, 필요한 내용을 선택해 시작해 보세요.')
     hero_img=Path(__file__).with_name('family_illustration.png')
+    if not hero_img.exists(): hero_img=Path(__file__).with_name('family_illustration.webp')
     if hero_img.exists(): st.image(str(hero_img), caption='산모와 보호자, 아기가 함께하는 따뜻한 출산 여정', use_container_width=True)
     a,b=st.columns(2)
     cards=[('💬','AI 상담','궁금한 점이나 걱정되는 마음을 편하게 질문해요.','AI 상담'),('🌸','분만 과정 알아보기','분만 1기부터 4기까지 단계별로 살펴봐요.','분만 단계 안내'),('🤝','보호자 행동 가이드','보호자가 산모 곁에서 도울 수 있는 일을 확인해요.','보호자 행동 가이드'),('💗','마음 기록하기','지금 느끼는 감정과 생각을 기록해요.','감정 기록')]
@@ -119,8 +120,15 @@ if page=='홈':
     st.markdown('<div class="notice">의학적 응급 증상이 있다면 AI 답변을 기다리지 말고 즉시 분만실 또는 담당 의료진에게 연락하세요.</div>',unsafe_allow_html=True)
 
 elif page=='AI 상담':
-    st.subheader('마음동행과 대화하기')
+    st.markdown('<div class="chat-intro"><b>안녕하세요. 마음동행 AI 챗이에요. 💗</b><p>분만 과정, 태아 건강에 대한 걱정, 진통 대처, 보호자 역할까지 편하게 질문해 주세요. 필요한 보조 정보도 대화 흐름에 맞춰 안내해 드릴게요.</p></div>',unsafe_allow_html=True)
     st.markdown('<div class="notice">출혈, 양수 누출, 태동 감소 등 위험 증상이 있다면 챗봇 답변을 기다리지 말고 즉시 의료진에게 연락하세요.</div>',unsafe_allow_html=True)
+    st.markdown('**이런 질문부터 시작해 보세요**')
+    starters = ['분만 과정이 궁금해요.','아기가 건강할지 걱정돼요.','진통이 오면 어떻게 대처하나요?','보호자는 어떻게 도와주면 될까요?']
+    starter_cols = st.columns(4)
+    for idx, starter in enumerate(starters):
+        if starter_cols[idx].button(starter, key=f'main_starter_{idx}', use_container_width=True):
+            st.session_state.pending_question = starter
+            st.rerun()
     for msg in st.session_state.messages:
         with st.chat_message(msg['role'],avatar='💗' if msg['role']=='assistant' else '🙂'): st.markdown(msg['content'])
     pending=st.session_state.pop('pending_question',None)
@@ -135,7 +143,7 @@ elif page=='AI 상담':
                 except Exception as e: answer=f'AI 연결 중 오류가 발생했어요. API 키와 모델명을 확인해 주세요. (오류: {type(e).__name__})'
                 st.markdown(answer)
         st.session_state.messages.append({'role':'assistant','content':answer})
-    if st.button('대화 초기화'): st.session_state.messages=[{'role':'assistant','content':'안녕하세요. 마음동행 AI 챗봇이에요. 💗 무엇이 가장 궁금하신가요?'}]; st.rerun()
+    if st.button('대화 초기화'): st.session_state.messages=[{'role':'assistant','content':'안녕하세요. 마음동행 AI 챗이에요. 💗 분만 과정이나 지금 느끼는 걱정을 편하게 이야기해 주세요. 무엇이 가장 궁금하세요?'}]; st.rerun()
 
 elif page=='분만 단계 안내':
     st.subheader('한눈에 보는 분만 과정')
@@ -146,6 +154,7 @@ elif page=='분만 단계 안내':
     for n,title,desc,care in stages:
         st.markdown(f'<div class="soft-card"><span class="stage-no">분만 {n}</span><h3>{title}</h3><p>{desc}</p><p style="margin-top:8px;color:#9b795f"><b>의료진 확인 사항</b> · {care}</p></div>',unsafe_allow_html=True)
         img_path=Path(__file__).with_name('images')/stage_imgs[n]
+        if not img_path.exists(): img_path=Path(__file__).with_name(stage_imgs[n])
         if img_path.exists(): st.image(str(img_path), caption=f'{title} 이해를 돕는 개념 그림', use_container_width=True)
     st.markdown('#### 분만 과정 영상·추가 학습 자료')
     st.markdown('**마음동행 분만과정 영상**')
