@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 load_dotenv()
-st.set_page_config(page_title='마음동행 AI 챗봇', page_icon='🤖', layout='wide', initial_sidebar_state='expanded')
+st.set_page_config(page_title='마음동행 AI 챗봇', page_icon=str(Path(__file__).with_name('mindonghaeng_robot.webp')), layout='wide', initial_sidebar_state='expanded')
 
 # 마음동행 파스텔 브라운·베이지 톤과 카드형 구성
 st.markdown('''
