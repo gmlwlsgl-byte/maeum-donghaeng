@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 load_dotenv()
-st.set_page_config(page_title='마음동행 AI 챗봇', page_icon='💗', layout='wide', initial_sidebar_state='expanded')
+st.set_page_config(page_title='마음동행', page_icon='💗', layout='wide', initial_sidebar_state='expanded')
 
 # 마음동행 파스텔 브라운·베이지 톤과 카드형 구성
 st.markdown('''
@@ -62,6 +62,97 @@ SYSTEM_PROMPT = '''너는 마음동행이라는 임신·분만 정보 및 정서
 - 심한 출혈, 실신, 경련, 호흡곤란, 의식 변화 등 위급 상황은 한국 119에 전화하도록 안내한다. 추가 질문으로 연락을 지연시키지 않는다.
 - 약물 복용·중단 지시, 진단, 처방을 하지 않는다. AI는 의료진을 대체하지 않는다.'''
 
+
+# 사전 질문 6개는 API 키 없이도 즉시 구체적인 답변을 제공하고,
+# 이후 산모가 입력하는 추가 질문은 기존 OpenAI 상담 기능으로 이어집니다.
+QUICK_ANSWERS = {'분만 1~4기는 어떻게 진행되나요?': '분만은 일반적으로 네 단계로 나누어 설명해요. 산모와 아기의 상태에 따라 진행 속도와 경험은 달라질 수 있어요.\n'
+                        '\n'
+                        '**① 분만 1기 · 개대기**\n'
+                        '규칙적인 자궁수축으로 자궁경부가 얇아지고 완전히 열리는 단계예요. 수축의 간격과 지속시간, 산모와 태아의 상태를 확인해요.\n'
+                        '\n'
+                        '**② 분만 2기 · 태아 만출기**\n'
+                        '자궁경부가 완전히 열린 뒤 아기가 산도를 통해 태어나는 단계예요. 호흡과 힘주기는 산모·태아 상태에 따라 의료진의 안내를 따라요.\n'
+                        '\n'
+                        '**③ 분만 3기 · 태반 만출기**\n'
+                        '아기가 태어난 뒤 태반이 배출되는 단계예요. 의료진은 태반 배출 여부와 자궁수축, 출혈 상태를 확인해요.\n'
+                        '\n'
+                        '**④ 분만 4기 · 회복기**\n'
+                        '분만 직후 초기 회복을 관찰하는 단계예요. 활력징후, 자궁수축, 출혈, 통증과 전반적인 회복 상태를 살펴요.\n'
+                        '\n'
+                        '어느 단계가 가장 궁금하세요? 통증 관리나 보호자 역할도 이어서 설명해 드릴게요.',
+ '아기가 건강할지 걱정돼요.': '아기가 건강할지 걱정되시는군요. 소중한 아기를 기다리는 만큼 걱정되는 마음은 자연스러워요. 💗\n'
+                   '\n'
+                   '**아기의 상태는 어떻게 확인하나요?**\n'
+                   '임신 주수와 상황에 따라 산전 초음파, 태아심박동 확인, 필요한 산전검사 등으로 아기의 성장과 상태를 살펴봐요. 검사 결과의 의미와 개인별 위험도는 담당 '
+                   '산부인과 의료진이 가장 정확하게 설명할 수 있어요.\n'
+                   '\n'
+                   '**기억해 주세요.** 챗봇은 태아 상태를 직접 확인할 수 없으므로 아기가 건강하다고 단정할 수는 없어요. 평소보다 태동이 뚜렷하게 줄거나 느껴지지 않으면 '
+                   '기다리지 말고 즉시 분만실에 연락해 확인받으세요.\n'
+                   '\n'
+                   '최근 검사 결과나 의료진에게 들은 설명 중 궁금한 부분이 있나요?',
+ '진통이 올 때 호흡과 이완은 어떻게 하나요?': '진통이 올 때는 몸에 힘이 많이 들어갈 수 있어요. 호흡을 억지로 참기보다 편안하게 내쉬고, 어깨와 턱의 긴장을 풀어보세요.\n'
+                             '\n'
+                             '**수축이 시작될 때**\n'
+                             '1. 편안한 자세를 취하고 코로 부드럽게 숨을 들이마셔요.\n'
+                             '2. 입으로 천천히 조금 더 길게 내쉬어요.\n'
+                             '3. 어깨·손·턱의 힘을 의식적으로 풀어주세요.\n'
+                             '\n'
+                             '**수축이 잦아들 때**\n'
+                             '평소처럼 자연스럽게 호흡하고 몸을 쉬게 해요. 보호자가 곁에 있다면 산모가 원하는 경우 호흡 속도를 함께 맞추고 차분하게 격려해 줄 수 '
+                             '있어요.\n'
+                             '\n'
+                             '**중요해요.** 힘주기와 구체적인 호흡 방법은 분만 진행 단계와 산모·아기의 상태에 따라 달라지므로 의료진의 안내를 우선해요. 어지럽거나 '
+                             '숨이 차면 무리하지 말고 의료진에게 알려주세요.',
+ '출산 전 보호자는 무엇을 준비해야 하나요?': '출산 전 보호자는 물품 준비뿐 아니라 산모가 안정감을 느끼도록 정서적으로 지지하는 역할도 해요.\n'
+                            '\n'
+                            '**보호자 준비 체크리스트**\n'
+                            '- 병원 위치, 이동 방법, 분만실 연락처 확인하기\n'
+                            '- 산모수첩·신분증 등 병원에서 안내한 서류 준비하기\n'
+                            '- 산모와 아기에게 필요한 입원 물품 챙기기\n'
+                            '- 분만실 보호자 출입 및 면회 규정 확인하기\n'
+                            '- 산모가 원하는 지지 방법과 비상 연락할 가족 정하기\n'
+                            '\n'
+                            '**분만 중 도와주는 방법**\n'
+                            '산모의 말을 먼저 듣고 원하는 도움을 물어봐 주세요. 손잡기, 호흡 맞추기, 자세 변경 보조 등은 산모의 동의와 의료진이 허용하는 범위에서 '
+                            '도와주세요. 임의로 힘주기를 지시하지 말고 의료진의 설명을 함께 듣는 것이 좋아요.\n'
+                            '\n'
+                            '병원마다 준비물과 규정이 다르므로 입원 예정 병원의 안내를 꼭 확인하세요.',
+ '임신 중 위험 증상이 나타나면 어떻게 해야 하나요?': '위험 증상이 나타나면 챗봇 답변을 기다리지 말고 분만실 또는 담당 산부인과에 즉시 연락해 진료 안내를 받으세요.\n'
+                                 '\n'
+                                 '**바로 확인이 필요한 주요 증상**\n'
+                                 '- 질 출혈\n'
+                                 '- 양수로 의심되는 물 같은 액체가 흐르는 경우\n'
+                                 '- 평소보다 태동이 뚜렷하게 줄거나 느껴지지 않는 경우\n'
+                                 '- 심하거나 지속되는 복통, 규칙적인 자궁수축\n'
+                                 '- 사라지지 않는 심한 두통, 시야 흐림·번쩍임\n'
+                                 '- 38℃ 이상의 발열, 갑작스러운 얼굴·손 부종\n'
+                                 '- 호흡곤란, 가슴 통증, 실신·경련, 의식 변화\n'
+                                 '\n'
+                                 '**심한 출혈, 호흡곤란, 가슴 통증, 경련, 실신·의식 변화 등 위급한 상황은 119에 전화하세요.** 직접 운전하지 말고 구급 '
+                                 '도움을 요청하세요.\n'
+                                 '\n'
+                                 '병원에 연락할 때는 임신 주수, 증상이 시작된 시점, 증상의 양상과 동반 증상을 알려주세요.',
+ '불안한 마음을 조금 가라앉히고 싶어요.': '첫 분만을 앞두고 불안한 마음이 드는 것은 자연스러운 일이에요. 그 마음을 억지로 없애려고 하지 않아도 괜찮아요. 제가 함께 천천히 정리해 '
+                          '볼게요. 💗\n'
+                          '\n'
+                          '**지금 해볼 수 있는 1분 마음 안정 연습**\n'
+                          '1. 편안한 자세로 앉거나 기대어 어깨와 턱의 힘을 빼요.\n'
+                          '2. 코로 편안하게 숨을 들이마시고 입으로 조금 더 길게 내쉬어요.\n'
+                          '3. 주변에서 보이는 것 3가지와 들리는 소리 2가지를 천천히 알아차려요.\n'
+                          '4. 지금 가장 걱정되는 한 가지를 말이나 글로 표현해 보세요.\n'
+                          '\n'
+                          '보호자에게 “지금은 해결책보다 내 이야기를 먼저 들어줬으면 좋겠어요”라고 말해도 좋아요. 호흡 중 어지럽거나 답답하면 중단하고 평소 호흡으로 '
+                          '돌아오세요.\n'
+                          '\n'
+                          '지금 가장 크게 걱정되는 것은 아기의 건강, 분만 통증, 분만 과정 중 어떤 부분인가요?'}
+
+def get_quick_answer(question):
+    normalized = re.sub(r"\s+", "", question).strip()
+    for preset, answer in QUICK_ANSWERS.items():
+        if normalized == re.sub(r"\s+", "", preset):
+            return answer
+    return None
+
 def is_emergency(s):
     compact=re.sub(r'\s+','',s)
     return any(re.sub(r'\s+','',t) in compact for t in EMERGENCY_TERMS)
@@ -87,7 +178,7 @@ if 'emotion_entries' not in st.session_state: st.session_state.emotion_entries=[
 if 'page' not in st.session_state: st.session_state.page='홈'
 
 with st.sidebar:
-    st.markdown('## 💗 마음동행 AI 챗봇')
+    st.markdown('## 💗 마음동행')
     st.caption('고령 초산모의 맞춤형 정서 · 정보 지원')
     menu=['홈','AI 상담','분만 단계 안내','위험 증상 및 응급 안내','보호자 행동 가이드','감정 기록','스마트폰 접속 QR']
     selected=st.radio('서비스 메뉴',menu,index=menu.index(st.session_state.page) if st.session_state.page in menu else 0)
@@ -101,13 +192,14 @@ with st.sidebar:
     st.caption('안전 안내')
     st.caption('출혈·양수 누출·태동 감소·심한 두통이나 시야 변화 등 이상 증상이 있으면 챗봇보다 의료진에게 먼저 연락하세요.')
 
-st.markdown('''<div class="hero"><div class="eyebrow">고령 초산모 맞춤형 정서 · 정보 지원</div><h1>💗 마음동행 AI 챗봇</h1><p>처음이라 낯선 분만의 순간, 필요한 정보와 따뜻한 마음을 함께 나눠요.</p></div>''',unsafe_allow_html=True)
+st.markdown('''<div class="hero"><div class="eyebrow">고령 초산모 맞춤형 정서 · 정보 지원</div><h1>💗 마음동행</h1><p>처음이라 낯선 분만의 순간, 필요한 정보와 따뜻한 마음을 함께 나눠요.</p></div>''',unsafe_allow_html=True)
 page=st.session_state.page
 
 if page=='홈':
     st.markdown('### 안녕하세요, 마음동행이에요 🌷')
     st.write('분만 준비부터 마음 돌봄까지, 필요한 내용을 선택해 시작해 보세요.')
     hero_img=Path(__file__).with_name('family_illustration.png')
+    if not hero_img.exists(): hero_img=Path(__file__).with_name('family_illustration.webp')
     if hero_img.exists(): st.image(str(hero_img), caption='산모와 보호자, 아기가 함께하는 따뜻한 출산 여정', use_container_width=True)
     a,b=st.columns(2)
     cards=[('💬','AI 상담','궁금한 점이나 걱정되는 마음을 편하게 질문해요.','AI 상담'),('🌸','분만 과정 알아보기','분만 1기부터 4기까지 단계별로 살펴봐요.','분만 단계 안내'),('🤝','보호자 행동 가이드','보호자가 산모 곁에서 도울 수 있는 일을 확인해요.','보호자 행동 가이드'),('💗','마음 기록하기','지금 느끼는 감정과 생각을 기록해요.','감정 기록')]
@@ -131,7 +223,9 @@ elif page=='AI 상담':
         with st.chat_message('user',avatar='🙂'): st.markdown(prompt)
         with st.chat_message('assistant',avatar='💗'):
             with st.spinner('마음동행이 답변을 준비하고 있어요...'):
-                try: answer=EMERGENCY_REPLY if is_emergency(prompt) else ask_ai(st.session_state.messages[:-1],prompt)
+                try:
+                    quick_answer = get_quick_answer(prompt)
+                    answer = EMERGENCY_REPLY if is_emergency(prompt) else (quick_answer if quick_answer else ask_ai(st.session_state.messages[:-1],prompt))
                 except Exception as e: answer=f'AI 연결 중 오류가 발생했어요. API 키와 모델명을 확인해 주세요. (오류: {type(e).__name__})'
                 st.markdown(answer)
         st.session_state.messages.append({'role':'assistant','content':answer})
