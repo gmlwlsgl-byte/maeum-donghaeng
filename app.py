@@ -196,7 +196,7 @@ st.markdown('''<div class="hero"><div class="eyebrow">고령 초산모 맞춤형
 page=st.session_state.page
 
 if page=='홈':
-    st.markdown('### 안녕하세요, 마음동행 AI 챗봇이에요 🌷')
+    st.markdown('### 안녕하세요, 마음동행이에요 🌷')
     st.write('분만 준비부터 마음 돌봄까지, 필요한 내용을 선택해 시작해 보세요.')
     hero_img=Path(__file__).with_name('family_illustration.png')
     if not hero_img.exists(): hero_img=Path(__file__).with_name('family_illustration.webp')
