@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 load_dotenv()
-st.set_page_config(page_title='마음동행', page_icon='💗', layout='wide', initial_sidebar_state='expanded')
+st.set_page_config(page_title='마음동행 AI 챗봇', page_icon='💗', layout='wide', initial_sidebar_state='expanded')
 
 # 마음동행 파스텔 브라운·베이지 톤과 카드형 구성
 st.markdown('''
@@ -87,7 +87,7 @@ if 'emotion_entries' not in st.session_state: st.session_state.emotion_entries=[
 if 'page' not in st.session_state: st.session_state.page='홈'
 
 with st.sidebar:
-    st.markdown('## 💗 마음동행')
+    st.markdown('## 💗 마음동행 AI 챗봇')
     st.caption('고령 초산모의 맞춤형 정서 · 정보 지원')
     menu=['홈','AI 상담','분만 단계 안내','위험 증상 및 응급 안내','보호자 행동 가이드','감정 기록','스마트폰 접속 QR']
     selected=st.radio('서비스 메뉴',menu,index=menu.index(st.session_state.page) if st.session_state.page in menu else 0)
