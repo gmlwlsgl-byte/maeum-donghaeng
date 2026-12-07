@@ -13,54 +13,30 @@ st.markdown('''
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
 html, body, [class*="css"] {font-family:'Noto Sans KR',sans-serif;}
-.stApp {background:#fbf7f1; color:#5b4638;}
+.stApp {background:#fffaf8; color:#5f4a48;}
 .block-container {max-width:1180px; padding-top:1.5rem; padding-bottom:3rem;}
-section[data-testid="stSidebar"] {background:#efe4d7; border-right:1px solid #e5d4c4;}
-.hero {background:linear-gradient(120deg,#ead8c5,#f5ece1);border:1px solid #e5d2bf;border-radius:24px;padding:28px 30px;margin:4px 0 22px;}
-.hero h1 {color:#654b39;font-size:32px;font-weight:800;margin:0 0 8px;}
-.hero p {color:#806b59;font-size:15px;margin:0;}
-.eyebrow {color:#a77c5e;font-size:12px;font-weight:700;letter-spacing:1px;}
-.notice {background:#f6eadb;border-left:4px solid #b98a60;border-radius:12px;padding:13px 16px;color:#705541;font-size:14px;margin:12px 0 18px;}
-.soft-card {background:#fffdf9;border:1px solid #e9ddcf;border-radius:18px;padding:18px 20px;margin:8px 0;box-shadow:0 3px 12px rgba(111,75,68,.04);}
-.soft-card h3 {color:#72543e;margin:0 0 8px;font-size:18px;}
-.soft-card p {color:#806d5e;margin:0;font-size:14px;line-height:1.7;}
-.stage-no {display:inline-block;background:#eee0d1;color:#9b7253;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700;margin-bottom:8px;}
-.small-muted {color:#8c7b6b;font-size:12px;}
-div[data-testid="stChatMessage"] {background:#fffdf9;border:1px solid #e9ddcf;border-radius:16px;padding:12px;}
-.stButton>button {border-radius:14px;border:1px solid #ddc8b4;background:#fffdf97f5;color:#72543e;min-height:42px;}
-.stButton>button:hover {border-color:#b58a68;color:#654b39;background:#fffdf90ed;}
+section[data-testid="stSidebar"] {background:#f8eae8; border-right:1px solid #efd9d5;}
+.hero {background:linear-gradient(120deg,#f4dedc,#f8eee7);border:1px solid #efd8d3;border-radius:24px;padding:28px 30px;margin:4px 0 22px;}
+.hero h1 {color:#694e4b;font-size:32px;font-weight:800;margin:0 0 8px;}
+.hero p {color:#876d68;font-size:15px;margin:0;}
+.eyebrow {color:#b47d79;font-size:12px;font-weight:700;letter-spacing:1px;}
+.notice {background:#fff2e4;border-left:4px solid #d99b65;border-radius:12px;padding:13px 16px;color:#75564d;font-size:14px;margin:12px 0 18px;}
+.soft-card {background:#fff;border:1px solid #efdfdb;border-radius:18px;padding:18px 20px;margin:8px 0;box-shadow:0 3px 12px rgba(111,75,68,.04);}
+.soft-card h3 {color:#765653;margin:0 0 8px;font-size:18px;}
+.soft-card p {color:#806d69;margin:0;font-size:14px;line-height:1.7;}
+.stage-no {display:inline-block;background:#f7e5e2;color:#a56e69;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700;margin-bottom:8px;}
+.small-muted {color:#927f7b;font-size:12px;}
+div[data-testid="stChatMessage"] {background:#fff;border:1px solid #f0e1dd;border-radius:16px;padding:12px;}
+.stButton>button {border-radius:14px;border:1px solid #e8cfca;background:#fff7f5;color:#745653;min-height:42px;}
+.stButton>button:hover {border-color:#d69a94;color:#694e4b;background:#fff0ed;}
 .stTextInput input,.stTextArea textarea {border-radius:12px!important;}
-[data-testid="stMetric"] {background:#fffdf9;border:1px solid #e9ddcf;padding:14px;border-radius:16px;}
+[data-testid="stMetric"] {background:#fff;border:1px solid #efdfdb;padding:14px;border-radius:16px;}
 </style>
 ''', unsafe_allow_html=True)
 
-EMERGENCY_TERMS = ['질 출혈','임신 중 출혈','출혈이 있어','피가 나','피가 많이 나','양수가 터','양수 누출','물 같은 게 흘러','태동이 줄','태동 감소','태동이 없','아기가 안 움직','심한 두통','극심한 두통','시야가 흐','시야 흐림','눈앞이 번쩍','고열','열이 나고','심한 복통','배가 심하게 아','참을 수 없는 통증','숨쉬기 힘','호흡곤란','가슴 통증','의식이 흐','의식 저하','경련','실신','얼굴이 심하게 부','손이 갑자기 부','한쪽 다리가 붓','다리 통증','다리가 빨갛','가슴이 아','심장이 빠르게','자해하고 싶','아기를 해치고 싶','심한 구토','계속 토','출산 후 출혈','산후 출혈']
-EMERGENCY_REPLY = '''말씀하신 증상은 임신 중 또는 출산 후 신속한 평가가 필요한 위험 신호일 수 있어요.
-
-**지금은 챗봇 상담을 중단하고 분만실 또는 담당 산부인과에 즉시 연락해 주세요.** 질 출혈, 물처럼 흐르는 액체(양수 의심), 평소보다 뚜렷하게 줄어든 태동, 심하거나 지속되는 복통, 사라지지 않는 심한 두통·시야 변화, 38℃ 이상의 발열, 갑작스러운 얼굴·손 부종, 호흡곤란, 가슴 통증, 경련, 실신·의식 변화, 한쪽 다리의 심한 부종·통증은 바로 확인해야 합니다.
-
-**위급하거나 의료진과 바로 연락되지 않으면 119에 전화하세요.** 심한 출혈·실신·경련·호흡곤란 등은 직접 운전하지 말고 119 구급 도움을 요청하세요. 한국 응급전화: **119**. 분만실 연락처는 산모가 다니는 병원에서 받은 번호를 이용하세요. 챗봇은 응급 여부를 진단할 수 없습니다.'''
-
-SYSTEM_PROMPT = '''너는 마음동행이라는 임신·분만 정보 및 정서 지원 챗봇이다. 주 사용자는 첫 출산을 앞둔 산모와 보호자다.
-[상담 말투와 흐름]
-- 다정하고 차분하며 존중하는 쉬운 한국어를 사용한다. 과장하거나 겁을 주지 않는다.
-- 먼저 감정을 인정하고 공감한 뒤 핵심 답변, 이해하기 쉬운 설명, 지금 할 수 있는 안전한 행동 순서로 안내한다.
-- 한 번에 한 가지씩 질문한다. 나이만으로 고위험 여부나 예후를 단정하지 않는다.
-- 산모가 불안해하면 “그렇게 느낄 수 있어요”처럼 감정을 수용하고, 호흡·음악·보호자와 대화 등 무리 없는 선택지를 제안한다.
-[의학 정보]
-- 분만 1기: 규칙적인 자궁수축 시작부터 자궁경부 완전개대(약 10cm)까지. 잠재기·활동기·이행기로 설명할 수 있다.
-- 분만 2기: 완전개대부터 아기가 태어날 때까지. 힘주기와 호흡은 산모·태아 상태 및 의료진 안내에 따른다.
-- 분만 3기: 아기 출생 후 태반이 배출될 때까지. 의료진이 태반 배출과 출혈·자궁수축을 확인한다.
-- 분만 4기: 태반 만출 후 초기 회복 관찰 시기. 자궁수축, 출혈, 활력징후, 통증 및 전반적 회복을 관찰한다.
-- 진행 속도와 처치는 개인차가 크며 병원 지침과 담당 의료진 평가가 우선이다.
-- 태아 건강, 검사 결과, 분만 진행을 직접 확인할 수 없으므로 정상·안전하다고 단정하거나 개인 예후를 예측하지 않는다.
-[보호자 지원]
-- 산모가 원하는 도움을 먼저 물어보고 동의를 존중한다. 손잡기, 호흡 맞추기, 수분·체위 도움 등은 의료진이 허용하는 범위에서만 안내한다.
-- 의료진의 지시를 임의로 바꾸거나 산모에게 힘주기를 강요하지 않도록 한다.
-[응급 안전 원칙]
-- 질 출혈, 양수 누출 의심, 태동의 뚜렷한 감소, 심하거나 지속되는 복통, 사라지지 않는 심한 두통·시야 변화, 38℃ 이상의 발열, 갑작스러운 얼굴·손 부종, 호흡곤란, 가슴 통증, 경련, 실신·의식 변화, 한쪽 다리의 심한 부종·통증 등은 즉시 분만실/담당 의료진에게 연락하도록 안내한다.
-- 심한 출혈, 실신, 경련, 호흡곤란, 의식 변화 등 위급 상황은 한국 119에 전화하도록 안내한다. 추가 질문으로 연락을 지연시키지 않는다.
-- 약물 복용·중단 지시, 진단, 처방을 하지 않는다. AI는 의료진을 대체하지 않는다.'''
+EMERGENCY_TERMS = ['질 출혈','출혈이','피가 나','피가 많이','양수','양수 누출','물 같은 게 흘러','태동이 줄','태동 감소','아기가 안 움직','심한 두통','시야가 흐','시야 흐림','고열','열이 나','심하게 아파','참을 수 없','규칙적인 수축','배가 계속 아파','숨쉬기 힘','호흡곤란','의식','경련']
+EMERGENCY_REPLY = '''말씀하신 증상은 임신 중 즉시 확인이 필요한 위험 신호일 수 있어요.\n\n**지금은 챗봇 상담을 계속하기보다 산부인과 분만실 또는 담당 의료진에게 즉시 연락해 주세요.** 심한 출혈·통증·호흡곤란·경련·의식 저하 등 위급한 증상이 있거나 의료진과 연락이 되지 않으면 **119**에 도움을 요청하세요. 가능하면 보호자와 함께 계세요.'''
+SYSTEM_PROMPT = '''너는 마음동행이라는 임신·분만 정보 및 정서 지원 챗봇이다. 주 사용자는 첫 출산을 앞둔 고령 초산모와 보호자다. 따뜻하고 차분하며 쉬운 한국어로 답한다. 감정을 먼저 공감하고 핵심부터 답한다. 분만 1~4기, 태아 건강에 관한 일반 정보, 진통 시 호흡·이완, 감정 표현, 보호자 역할을 안내한다. 개인의 검사 결과나 태아 상태를 확인하지 않고 정상·안전하다고 단정하지 않는다. 진단·처방·치료 지시를 하지 않는다. 출혈, 양수 누출, 태동 감소, 심한 두통·시야 이상, 고열, 심한 복통 등 위험 증상은 즉시 분만실/담당 의료진에 연락하도록 안내한다. 응급 상황에서 병원 연락을 지연시키지 않는다. AI는 의료진을 대체하지 않는다. 불확실하면 담당 의료진에게 확인하도록 한다.'''
 
 def is_emergency(s):
     compact=re.sub(r'\s+','',s)
@@ -82,24 +58,24 @@ def ask_ai(history, question):
     return result.output_text.strip()
 
 if 'messages' not in st.session_state:
-    st.session_state.messages=[{'role':'assistant','content':'안녕하세요. 마음동행이에요. 💗 처음 겪는 분만이라 궁금하고 걱정되는 마음이 들 수 있어요. 분만 과정, 태아 건강에 대한 일반 정보, 진통 대처, 보호자 역할, 지금 느끼는 감정까지 편하게 이야기해 주세요. 먼저 어떤 점이 가장 궁금하세요?'}]
+    st.session_state.messages=[{'role':'assistant','content':'안녕하세요. 마음동행 AI 챗봇이에요. 💗 분만 과정, 태아 건강에 대한 일반적인 궁금증, 진통 대처 방법, 보호자 역할 또는 지금 느끼는 감정을 편하게 이야기해 주세요.'}]
 if 'emotion_entries' not in st.session_state: st.session_state.emotion_entries=[]
 if 'page' not in st.session_state: st.session_state.page='홈'
 
 with st.sidebar:
     st.markdown('## 💗 마음동행')
     st.caption('고령 초산모의 맞춤형 정서 · 정보 지원')
-    menu=['홈','AI 상담','분만 단계 안내','위험 증상 및 응급 안내','보호자 행동 가이드','감정 기록','스마트폰 접속 QR']
+    menu=['홈','AI 상담','분만 단계 안내','보호자 행동 가이드','감정 기록','스마트폰 접속 QR']
     selected=st.radio('서비스 메뉴',menu,index=menu.index(st.session_state.page) if st.session_state.page in menu else 0)
     st.session_state.page=selected
     st.divider()
     st.markdown('**이런 질문을 해보세요**')
-    for i,q in enumerate(['분만 1~4기는 어떻게 진행되나요?','아기가 건강할지 걱정돼요.','진통이 올 때 호흡과 이완은 어떻게 하나요?','출산 전 보호자는 무엇을 준비해야 하나요?','임신 중 위험 증상이 나타나면 어떻게 해야 하나요?','불안한 마음을 조금 가라앉히고 싶어요.']):
+    for i,q in enumerate(['분만 과정은 어떻게 진행되나요?','태아 건강이 걱정돼요.','진통이 올 때 호흡은 어떻게 하나요?','보호자는 무엇을 도와야 하나요?']):
         if st.button(q,use_container_width=True,key=f'quick{i}'):
             st.session_state.pending_question=q; st.session_state.page='AI 상담'; st.rerun()
     st.divider()
     st.caption('안전 안내')
-    st.caption('출혈·양수 누출·태동 감소·심한 두통이나 시야 변화 등 이상 증상이 있으면 챗봇보다 의료진에게 먼저 연락하세요.')
+    st.caption('출혈·양수 누출·태동 감소 등 이상 증상이 있으면 챗봇보다 의료진에게 먼저 연락하세요.')
 
 st.markdown('''<div class="hero"><div class="eyebrow">고령 초산모 맞춤형 정서 · 정보 지원</div><h1>💗 마음동행</h1><p>처음이라 낯선 분만의 순간, 필요한 정보와 따뜻한 마음을 함께 나눠요.</p></div>''',unsafe_allow_html=True)
 page=st.session_state.page
@@ -107,8 +83,6 @@ page=st.session_state.page
 if page=='홈':
     st.markdown('### 안녕하세요, 마음동행이에요 🌷')
     st.write('분만 준비부터 마음 돌봄까지, 필요한 내용을 선택해 시작해 보세요.')
-    hero_img=Path(__file__).with_name('family_illustration.png')
-    if hero_img.exists(): st.image(str(hero_img), caption='산모와 보호자, 아기가 함께하는 따뜻한 출산 여정', use_container_width=True)
     a,b=st.columns(2)
     cards=[('💬','AI 상담','궁금한 점이나 걱정되는 마음을 편하게 질문해요.','AI 상담'),('🌸','분만 과정 알아보기','분만 1기부터 4기까지 단계별로 살펴봐요.','분만 단계 안내'),('🤝','보호자 행동 가이드','보호자가 산모 곁에서 도울 수 있는 일을 확인해요.','보호자 행동 가이드'),('💗','마음 기록하기','지금 느끼는 감정과 생각을 기록해요.','감정 기록')]
     for idx,(emoji,title,desc,target) in enumerate(cards):
@@ -139,47 +113,22 @@ elif page=='AI 상담':
 
 elif page=='분만 단계 안내':
     st.subheader('한눈에 보는 분만 과정')
-    st.write('분만은 일반적으로 네 단계로 설명해요. 진행 속도와 통증, 필요한 처치는 산모와 아기의 상태에 따라 다를 수 있어요.')
-    st.markdown('<div class="notice">아래 내용은 이해를 돕기 위한 일반 정보예요. 실제 분만 진행과 처치는 담당 의료진의 평가와 병원 지침을 우선해 주세요.</div>',unsafe_allow_html=True)
-    stages=[('01','분만 1기 · 개대기','규칙적인 자궁수축으로 자궁경부가 점차 얇아지고 열려 완전 개대에 이르는 시기예요. 진통의 간격·강도는 달라질 수 있어요. 편안한 호흡, 이완, 자세 바꾸기는 의료진이 허용하는 범위에서 시도해요.','의료진은 자궁수축, 자궁경부 변화, 산모의 활력징후와 태아 상태를 확인해요.'),('02','분만 2기 · 만출기','자궁경부가 완전히 열린 뒤 아기가 산도를 통해 태어나는 시기예요. 산모의 상태와 의료진의 안내에 따라 호흡과 힘주기를 조절해요. 스스로 무리하게 힘주기보다 의료진의 지시를 따라요.','산모와 태아의 상태, 분만 진행을 지속적으로 확인하고 필요한 도움을 제공해요.'),('03','분만 3기 · 태반 만출기','아기가 태어난 뒤 태반이 배출되는 시기예요. 산모는 아기를 만난 직후에도 의료진의 관찰과 안내를 받게 돼요.','의료진은 태반 배출 여부와 자궁수축, 출혈 상태를 확인하고 필요한 처치를 해요.'),('04','분만 4기 · 회복기','분만 직후 초기 회복을 관찰하는 시기예요. 산모의 통증, 피로, 오한이나 어지럼 등 불편감을 의료진에게 알려주세요.','자궁수축, 출혈, 활력징후, 통증과 전반적인 회복 상태를 확인해요.')]
-    stage_imgs={'01':'stage1.png','02':'stage2.png','03':'stage3.png','04':'stage4.png'}
+    st.write('분만은 일반적으로 네 단계로 설명해요. 개인마다 진행 속도와 경험은 다를 수 있어요.')
+    stages=[('01','분만 1기 · 개대기','규칙적인 자궁수축으로 자궁경부가 열리는 시기예요. 의료진의 안내에 따라 호흡과 이완을 시도해요.','산모의 진통과 자궁경부 개대 상태를 의료진이 관찰해요.'),('02','분만 2기 · 만출기','자궁경부가 완전히 열린 후 아기가 태어나는 시기예요. 의료진의 지시에 맞춰 호흡과 힘주기를 조절해요.','산모와 태아의 상태를 확인하며 분만을 진행해요.'),('03','분만 3기 · 태반 만출기','아기가 태어난 뒤 태반이 배출되는 시기예요.','의료진이 태반 배출과 출혈 상태를 확인해요.'),('04','분만 4기 · 회복기','분만 직후 산모의 회복 상태를 관찰하는 시기예요.','자궁수축, 출혈, 활력징후, 통증 등을 확인해요.')]
     for n,title,desc,care in stages:
-        st.markdown(f'<div class="soft-card"><span class="stage-no">분만 {n}</span><h3>{title}</h3><p>{desc}</p><p style="margin-top:8px;color:#9b795f"><b>의료진 확인 사항</b> · {care}</p></div>',unsafe_allow_html=True)
-        img_path=Path(__file__).with_name('images')/stage_imgs[n]
-        if img_path.exists(): st.image(str(img_path), caption=f'{title} 이해를 돕는 개념 그림', use_container_width=True)
-    st.markdown('#### 분만 과정 영상·추가 학습 자료')
-    st.markdown('- [건국대학교 모성간호학 1: 분만과 출산 1~3, 분만 중 간호관리 등 강의 영상(KOCW)](https://www.kocw.net/home/search/kemView.do?kemId=1163871)')
-    st.markdown('- [질병관리청 국가건강정보포털: 자연분만과정](https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6534)')
-    st.caption('영상·자료는 학습용 참고자료입니다. 실제 분만 중에는 담당 의료진의 설명과 병원 지침을 따르세요.')
-    st.info('현재 분만 진행 단계와 구체적인 처치는 담당 의료진에게 확인하세요. 출혈 증가, 심한 어지럼·실신, 호흡곤란 등 이상 증상이 있으면 즉시 의료진에게 알려야 해요.')
-    with st.expander('분만 전 미리 확인하면 좋은 질문'):
-        st.markdown('- 언제 병원 또는 분만실에 연락해야 하나요?\n- 진통이 시작되면 어떤 기준으로 내원하나요?\n- 산모에게 허용되는 자세와 통증 완화 방법은 무엇인가요?\n- 보호자가 분만 중 함께할 수 있는 범위는 어디까지인가요?')
-
-elif page=='위험 증상 및 응급 안내':
-    st.subheader('임신 중·분만 전후 위험 증상')
-    st.markdown('<div class="notice"><b>위급할 때는 챗봇 답변을 기다리지 마세요.</b> 심한 출혈, 실신, 경련, 호흡곤란, 의식 변화 등은 즉시 119에 전화하세요.</div>',unsafe_allow_html=True)
-    red_flags=[('질 출혈','출혈이 있으면 양과 통증 유무에 관계없이 분만실/담당 산부인과에 즉시 연락하세요.'),('양수 누출 의심','물처럼 흐르는 액체가 계속되거나 갑자기 쏟아지면 양막파수 가능성을 확인해야 해요.'),('태동 감소','평소보다 태동이 뚜렷하게 줄거나 느껴지지 않으면 즉시 분만실에 연락하세요. 다음 날까지 기다리지 마세요.'),('심한 두통·시야 변화','지속되는 심한 두통, 번쩍임·흐림 등 시야 변화, 갑작스러운 얼굴·손 부종은 즉시 평가가 필요해요.'),('심한 복통·발열','지속되거나 심해지는 복통, 38℃ 이상의 발열 또는 심한 구토는 의료진에게 바로 알리세요.'),('호흡곤란·가슴 통증·실신·경련','응급상황일 수 있어요. 즉시 119에 전화하고 혼자 이동하거나 직접 운전하지 마세요.'),('한쪽 다리의 심한 부종·통증','한쪽 다리가 갑자기 붓거나 붉고 아프면 즉시 의료진에게 연락하세요.'),('출산 후 위험 신호','출산 후 과다출혈, 심한 두통·시야 변화, 호흡곤란, 가슴 통증, 경련, 실신은 응급 평가가 필요해요.')]
-    for title,desc in red_flags:
-        st.markdown(f'<div class="soft-card"><h3>⚠️ {title}</h3><p>{desc}</p></div>',unsafe_allow_html=True)
-    st.markdown('### 긴급 연락처')
-    st.markdown('<div class="soft-card"><h3>🚑 119 응급전화</h3><p>심한 출혈, 호흡곤란, 가슴 통증, 경련, 실신·의식 저하 등 위급할 때 전화하세요.</p><p><b>전화:</b> <a href="tel:119">119 전화 걸기</a></p></div>',unsafe_allow_html=True)
-    st.markdown('<div class="soft-card"><h3>🏥 담당 산부인과·분만실</h3><p>출혈, 양수 누출 의심, 태동 감소 등은 다니는 병원 분만실 또는 담당 의료진에게 즉시 연락하세요. 병원별 연락처가 다르므로 진료카드·병원 안내문에 적힌 번호를 저장해 두세요.</p></div>',unsafe_allow_html=True)
-    st.warning('응급증상은 전화 상담만으로 판단하지 마세요. 119 또는 의료진의 안내를 따르세요. 이 안내는 일반 교육용이며 개인별 진단을 대신하지 않습니다.')
-    st.markdown('#### 산모·보호자가 미리 적어둘 정보')
-    st.text_input('다니는 병원 이름',key='hospital_name',placeholder='예: ○○여성병원')
-    st.text_input('분만실/당직실 전화번호',key='hospital_phone',placeholder='병원에서 안내받은 번호를 직접 입력하세요')
-    st.caption('입력 내용은 현재 앱 세션에서만 보관됩니다. 실제 긴급 연락 전에는 번호가 정확한지 확인하세요.')
+        st.markdown(f'<div class="soft-card"><span class="stage-no">분만 {n}</span><h3>{title}</h3><p>{desc}</p><p style="margin-top:8px;color:#a07872"><b>확인 사항</b> · {care}</p></div>',unsafe_allow_html=True)
+    st.info('현재 분만 진행 단계와 구체적인 처치는 담당 의료진에게 확인하세요.')
 
 elif page=='보호자 행동 가이드':
     st.subheader('보호자 행동 가이드')
-    guides={'분만 전 준비':['산모가 궁금해하는 내용을 함께 정리해 진료 때 의료진에게 질문해요.','병원에서 안내한 입원 준비물, 이동 방법, 비상 연락처를 확인해요.','산모가 원하는 지지 방법과 동행 범위를 미리 확인하고 의사를 존중해요. 불안하다는 말을 고치려 하기보다 먼저 들어주세요.','인터넷 정보로 불안을 키우기보다 병원에서 안내받은 정보를 함께 확인해요.'],'분만 1기 · 개대기':['산모가 편안하다고 느끼는 자세와 환경을 의료진이 허용하는 범위에서 도와요.','산모가 원하면 천천히 호흡하도록 함께 맞추고 조용히 격려해요. 손잡기·등 마사지 등은 먼저 동의를 구하고 의료진이 허용하는 범위에서 해요.','통증의 변화, 출혈, 양수처럼 느껴지는 액체 등 산모가 말하는 변화를 의료진에게 전달해요.','산모가 원하지 않는 접촉이나 말은 피하고 무엇이 도움이 되는지 먼저 물어봐요.'],'분만 2기 · 만출기':['의료진의 안내를 산모가 이해할 수 있도록 차분히 함께 들어요.','산모가 원할 때 눈을 맞추고 짧고 긍정적인 말로 격려해요. “지금 잘하고 있어”, “내가 곁에 있어”처럼 산모가 편안해하는 말을 건네요.','임의로 힘주기나 호흡을 지시하지 않고 의료진의 지침을 따라요.','산모의 동의 없이 사진·영상을 촬영하지 않아요.'],'분만 3~4기 · 회복기':['산모의 상태와 의료진 설명을 함께 확인하고 궁금한 점을 메모해요.','출혈 증가, 심한 어지럼·실신, 호흡곤란, 심한 통증 등 이상이 있으면 즉시 의료진에게 알려요.','산모가 물이나 음식 섭취를 해도 되는지는 의료진에게 확인하고 안내에 따라 도와요.','산모가 쉴 수 있도록 방문객과 주변 환경을 조절하고 회복을 지지해요. 아기 돌봄과 연락·준비물 정리를 맡아 산모가 회복에 집중하도록 도와요.']}
+    guides={'분만 전 준비':['산모가 궁금해하는 내용을 함께 정리해 의료진에게 질문해요.','입원 준비물과 연락할 가족을 확인해요.','산모의 의사를 존중하고 차분하게 곁을 지켜요.'],'분만 1기 · 개대기':['산모가 편안한 자세를 취하도록 돕고 의료진 안내를 따라요.','산모가 원하면 호흡과 이완을 함께 맞춰요.','통증이나 불편감의 변화는 의료진에게 전달해요.'],'분만 2기 · 만출기':['의료진의 안내에 집중할 수 있도록 안정적인 환경을 만들어요.','산모가 원할 때 격려하고 손을 잡아줘요.','임의로 힘주기를 지시하지 않고 의료진 지침을 따라요.'],'분만 3~4기 · 회복기':['산모의 상태와 의료진 설명을 함께 확인해요.','출혈 증가나 심한 어지럼증 등 이상이 있으면 즉시 의료진에게 알려요.','산모가 휴식하고 회복 안내를 들을 수 있도록 도와요.']}
     for h,items in guides.items():
         with st.expander(h,expanded=True):
             for item in items: st.markdown(f'- {item}')
 
 elif page=='감정 기록':
     st.subheader('지금 느끼는 마음을 기록해요 💗')
-    st.write('기쁜 마음과 걱정이 함께 있어도 괜찮아요. 지금의 감정을 평가하지 말고 있는 그대로 적어보세요.')
+    st.write('불안하거나 걱정되는 마음을 글로 표현해 보세요.')
     feeling=st.select_slider('현재 마음 상태',options=['편안함','약간 걱정','보통','많이 불안','매우 불안'])
     note=st.text_area('어떤 마음이 드나요?',placeholder='예: 아기가 건강할지 걱정되고 분만이 처음이라 두려워요.')
     if st.button('감정 기록 저장',type='primary'):
@@ -189,22 +138,12 @@ elif page=='감정 기록':
         st.markdown('#### 나의 마음 기록')
         for e in reversed(st.session_state.emotion_entries):
             with st.container(border=True): st.caption(f"{e['time']} · {e['feeling']}"); st.write(e['note'])
-    st.caption('기록은 현재 실행 중인 브라우저 세션에만 보관되는 시제품 기능이며, 새로고침·세션 종료 시 사라질 수 있어요. 개인정보나 민감한 의료정보는 입력하지 마세요.')
+    st.caption('기록은 현재 실행 중인 브라우저 세션에만 보관되는 시제품 기능입니다. 개인정보나 민감한 의료정보 입력은 피해주세요.')
     st.markdown('#### 마음을 편안하게 하는 활동')
-    st.caption('아래 활동은 정서적 안정을 돕기 위한 선택 활동이에요. 어지럽거나 불편해지면 즉시 중단하고 의료진에게 알려주세요.')
     x,y,z=st.columns(3)
-    x.markdown('<div class="soft-card"><h3>🌬️ 호흡 이완</h3><p>편안한 자세에서 어깨와 턱의 힘을 풀고, 무리하지 않는 범위에서 천천히 숨을 들이쉬고 내쉬어요.</p></div>',unsafe_allow_html=True)
-    y.markdown('<div class="soft-card"><h3>🎵 음악 듣기</h3><p>좋아하는 잔잔한 음악을 낮은 음량으로 들으며 잠시 쉬어가요.</p></div>',unsafe_allow_html=True)
-    z.markdown('<div class="soft-card"><h3>📝 감정 기록</h3><p>지금 가장 걱정되는 점과 도움받고 싶은 것을 한 문장으로 적어보세요.</p></div>',unsafe_allow_html=True)
-    st.markdown('#### 원하는 활동을 골라 따라 해보세요')
-    with st.expander('🧘 짧은 근육 이완 (1~2분)'):
-        st.write('편안한 자세에서 어깨를 귀 쪽으로 살짝 올렸다가 힘을 빼고 내려놓아요. 손가락을 가볍게 오므렸다 펴고, 턱과 이마의 힘도 풀어주세요. 통증·어지럼·불편감이 있으면 중단하세요.')
-    with st.expander('🌿 오감 안정 활동'):
-        st.write('눈에 보이는 물건 5개, 들리는 소리 4개, 몸에 닿는 감각 3개를 천천히 알아차려요. 숨을 참거나 깊게 들이마시려고 애쓰지 않아도 돼요.')
-    with st.expander('🎧 음악 듣기'):
-        st.write('좋아하는 잔잔한 음악을 편안한 음량으로 3~5분 들어보세요. 이어폰은 주변 의료진의 안내를 들을 수 있는 정도로 사용하세요.')
-    with st.expander('🤝 보호자와 마음 나누기'):
-        st.write('“지금 가장 걱정되는 건 ___이고, 내가 바라는 도움은 ___이야.”라는 문장으로 필요한 지원을 말해보세요.')
+    x.markdown('<div class="soft-card"><h3>🌬️ 호흡 이완</h3><p>어깨의 힘을 빼고 편안한 호흡을 천천히 이어가 보세요.</p></div>',unsafe_allow_html=True)
+    y.markdown('<div class="soft-card"><h3>🎵 음악 듣기</h3><p>마음이 편안해지는 음악을 선택해 잠시 쉬어가요.</p></div>',unsafe_allow_html=True)
+    z.markdown('<div class="soft-card"><h3>📝 감정 기록</h3><p>지금 떠오르는 생각을 솔직하게 적어보세요.</p></div>',unsafe_allow_html=True)
 
 elif page=='스마트폰 접속 QR':
     st.subheader('스마트폰으로 마음동행 접속하기')
@@ -218,4 +157,4 @@ elif page=='스마트폰 접속 QR':
     st.warning('학교·병원 Wi-Fi는 기기 간 접속을 차단할 수 있어요. 이 경우 개인 핫스팟을 이용하거나 별도 배포가 필요합니다.')
 
 st.divider()
-st.markdown('<p class="small-muted">마음동행은 고령 초산모와 보호자를 위한 교육·서비스 시연용 프로토타입입니다. 제공 정보는 일반적인 참고 내용이며, 개인별 진단·치료·응급 평가를 대신하지 않습니다. 임상 적용 전 산부인과 전문의와 간호사의 내용 검토 및 사용성·안전성 검증이 필요합니다.</p>',unsafe_allow_html=True)
+st.markdown('<p class="small-muted">마음동행은 교육 및 서비스 시연용 프로토타입입니다. 임상 사용 전 산부인과 전문의·간호사의 검토와 검증이 필요합니다. AI 답변은 진료나 응급 평가를 대체하지 않습니다.</p>',unsafe_allow_html=True)
