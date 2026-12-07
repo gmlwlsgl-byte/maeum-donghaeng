@@ -192,7 +192,7 @@ with st.sidebar:
     st.caption('안전 안내')
     st.caption('출혈·양수 누출·태동 감소·심한 두통이나 시야 변화 등 이상 증상이 있으면 챗봇보다 의료진에게 먼저 연락하세요.')
 
-st.markdown('''<div class="hero"><div class="eyebrow">고령 초산모 맞춤형 정서 · 정보 지원</div><h1>💗 마음동행</h1><p>처음이라 낯선 분만의 순간, 필요한 정보와 따뜻한 마음을 함께 나눠요.</p></div>''',unsafe_allow_html=True)
+st.markdown('''<div class="hero"><div class="eyebrow">고령 초산모 맞춤형 정서 · 정보 지원</div><h1>💗 마음동행 AI 챗봇</h1><p>처음이라 낯선 분만의 순간, 필요한 정보와 따뜻한 마음을 함께 나눠요.</p></div>''',unsafe_allow_html=True)
 page=st.session_state.page
 
 if page=='홈':
@@ -222,7 +222,7 @@ elif page=='AI 상담':
         st.session_state.messages.append({'role':'user','content':prompt})
         with st.chat_message('user',avatar='🙂'): st.markdown(prompt)
         with st.chat_message('assistant',avatar='💗'):
-            with st.spinner('마음동행이 답변을 준비하고 있어요...'):
+            with st.spinner('마음동행 AI 챗봇이 답변을 준비하고 있어요...'):
                 try:
                     quick_answer = get_quick_answer(prompt)
                     answer = EMERGENCY_REPLY if is_emergency(prompt) else (quick_answer if quick_answer else ask_ai(st.session_state.messages[:-1],prompt))
@@ -343,4 +343,4 @@ elif page=='스마트폰 접속 QR':
     st.warning('학교·병원 Wi-Fi는 기기 간 접속을 차단할 수 있어요. 이 경우 개인 핫스팟을 이용하거나 별도 배포가 필요합니다.')
 
 st.divider()
-st.markdown('<p class="small-muted">마음동행은 고령 초산모와 보호자를 위한 교육·서비스 시연용 프로토타입입니다. 제공 정보는 일반적인 참고 내용이며, 개인별 진단·치료·응급 평가를 대신하지 않습니다. 임상 적용 전 산부인과 전문의와 간호사의 내용 검토 및 사용성·안전성 검증이 필요합니다.</p>',unsafe_allow_html=True)
+st.markdown('<p class="small-muted">마음동행 AI 챗봇은 고령 초산모와 보호자를 위한 교육·서비스 시연용 프로토타입입니다. 제공 정보는 일반적인 참고 내용이며, 개인별 진단·치료·응급 평가를 대신하지 않습니다. 임상 적용 전 산부인과 전문의와 간호사의 내용 검토 및 사용성·안전성 검증이 필요합니다.</p>',unsafe_allow_html=True)
